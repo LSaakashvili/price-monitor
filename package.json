@@ -1,0 +1,73 @@
+{
+  "name": "price-monitor",
+  "version": "0.2.0",
+  "description": "Competitor price monitoring: scrapes online stores, keeps price history in PostgreSQL, sends alerts and shows it all in a web dashboard.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "price-monitor": "dist/src/cli.js"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n demo,api,web -c gray,blue,magenta \"npm:demo\" \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "node --watch-path=src --import tsx src/cli.ts serve",
+    "dev:web": "vite",
+    "demo": "tsx demo/server.tsx",
+    "seed": "tsx src/cli.ts seed",
+    "scrape": "tsx src/cli.ts scrape",
+    "serve": "tsx src/cli.ts serve",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "tsx src/cli.ts migrate",
+    "build": "tsc && vite build",
+    "start": "node dist/src/cli.js serve",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p web",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource-variable/onest": "^5.3.2",
+    "@hono/node-server": "^2.1.13",
+    "@tanstack/react-query": "^5.108.8",
+    "cheerio": "^1.2.0",
+    "commander": "^15.1.0",
+    "croner": "^11.2.0",
+    "d3-array": "^3.2.5",
+    "d3-scale": "^4.0.3",
+    "d3-shape": "^3.2.1",
+    "drizzle-orm": "^0.45.4",
+    "hono": "^5.0.3",
+    "pg": "^8.23.1",
+    "playwright": "^1.66.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^8.5.5",
+    "undici": "^8.14.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/d3-array": "^3.2.2",
+    "@types/d3-scale": "^4.0.9",
+    "@types/d3-shape": "^3.2.0",
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "concurrently": "^10.1.0",
+    "drizzle-kit": "^0.31.11",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  },
+  "allowScripts": {
+    "esbuild@0.18.20": true,
+    "esbuild@0.25.12": true,
+    "esbuild@0.28.2": true
+  }
+}
